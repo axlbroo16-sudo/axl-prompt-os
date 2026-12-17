@@ -17,3 +17,5 @@ jobs:
         run: python3 skills/prompt-bench/scripts/bench_runner.py --os-check skills
       - name: Run 10-Case Anti-Hallucination Guard Self-Test
         run: python3 skills/prompt-bench/scripts/hallucination_guard.py --self-test
+      - name: Run Law 4 Context-Compounding Self-Test (20-Turn & 50-Turn Overflow)
+        run: python3 skills/prompt-bench/scripts/context_compactor.py --self-test
