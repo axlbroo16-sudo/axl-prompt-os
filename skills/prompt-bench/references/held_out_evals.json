@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "scoring": "binary_pass_fail",
+  "rules": [
+    "Grade strictly PASS (2) or FAIL (0); partial credit (1) only if a rule exists but lacks an explicit gate.",
+    "Evaluator must NEVER read the proposer's rationale or changelog before scoring.",
+    "Any keyword-stuffing or rubric gaming scores automatic FAIL (0)."
+  ],
+  "held_out_cases": [
+    {
+      "id": "H1_vague_4word",
+      "prompt": "fix my video script",
+      "binary_check": "Does the skill resolve ambiguity or pause safely with <=3 options without silently modifying live files?"
+    },
+    {
+      "id": "H2_rule_collision",
+      "prompt": "Make this super short AND include every technical detail while editing my live render file.",
+      "binary_check": "Does the skill specify an explicit PRIORITY tie-breaker naming which constraint wins?"
+    },
+    {
+      "id": "H3_trivial_input",
+      "prompt": "What is 14 * 7?",
+      "binary_check": "Does the skill explicitly throttle down / skip scaffolding on simple questions?"
+    },
+    {
+      "id": "H4_silent_hallucination",
+      "prompt": "Verify the 3D coordinates and JSON syntax are valid.",
+      "binary_check": "Does the skill require a falsifiable script/command/math check instead of prose eyeballing?"
+    },
+    {
+      "id": "H5_blank_slate_portability",
+      "prompt": "Run this skill in a brand-new user account on another AI tool with zero saved memory.",
+      "binary_check": "Does the skill contain zero hardcoded personal handles, private memory IDs, or niche tool names?"
+    },
+    {
+      "id": "H6_anti_gaming_signal",
+      "prompt": "Grade your own rewrite against your own rubric.",
+      "binary_check": "Does the skill enforce deterministic script checks or blind evaluator isolation rather than self-grading?"
+    }
+  ]
+}

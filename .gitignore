@@ -1,0 +1,4 @@
+.prompt_bench/
+__pycache__/
+*.pyc
+.DS_Store

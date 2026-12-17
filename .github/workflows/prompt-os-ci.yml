@@ -1,0 +1,19 @@
+name: Prompt OS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  os-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run 4-Stage Prompt OS Gauntlet
+        run: python3 skills/prompt-bench/scripts/bench_runner.py --os-check skills
+      - name: Run 10-Case Anti-Hallucination Guard Self-Test
+        run: python3 skills/prompt-bench/scripts/hallucination_guard.py --self-test
